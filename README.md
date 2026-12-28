@@ -4,6 +4,24 @@ Sitio web de una galería de arte, con catálogo de obras, detalle de cada una y
 
 > La galería es ficticia y fue creada para un trabajo académico. El formulario no envía ni guarda datos.
 
+## Capturas
+
+**Catálogo de obras**
+
+![Catálogo con cuatro obras en una fila](docs/capturas/catalogo.png)
+
+**Detalle de una obra**
+
+![Ventana con la imagen y los datos de La Gioconda](docs/capturas/detalle.png)
+
+**Validación del formulario**
+
+![Formulario con los cuatro campos en rojo y la lista de errores](docs/capturas/validacion.png)
+
+**Versión para celular**
+
+![Catálogo en una pantalla de celular, con una obra por fila](docs/capturas/celular.png)
+
 ## Funcionalidades
 
 - Catálogo de obras adaptable: cuatro por fila en computador, dos en tablet y una en celular.
@@ -47,13 +65,65 @@ Se necesita conexión a internet para cargar Bootstrap.
 ├── css/
 │   └── styles.css        Estilos propios
 ├── docs/
+│   ├── capturas/         Imágenes del README
 │   └── casos-de-prueba.md  Casos de prueba y resultados
 └── assets/
-    ├── img/              Imágenes de las obras
+    ├── img/              Imágenes de las obras e ícono del sitio
     └── js/
         ├── galeria.js    Detalle, eliminación y restauración de obras
         └── contacto.js   Validación del formulario
 ```
+
+## Documentación técnica
+
+El proyecto no usa clases de JavaScript: la lógica se organiza en funciones cortas, con un archivo por página.
+
+### HTML
+
+| Elemento | Uso en el proyecto |
+|---|---|
+| `header`, `nav`, `main`, `section`, `article`, `footer` | Estructura semántica de las páginas |
+| `data-anio`, `data-tecnica`, `data-museo` | Guardan los datos de cada obra en su tarjeta |
+| `data-error` | Indica qué elemento muestra el error de cada campo |
+| `novalidate` | Desactiva los mensajes del navegador, para mostrar los propios |
+| `aria-current`, `aria-live`, `aria-describedby` | Apoyo a lectores de pantalla |
+| Cuadrícula y modal de Bootstrap | Distribución de las obras y ventana de detalle |
+
+### CSS (`css/styles.css`)
+
+| Recurso | Uso en el proyecto |
+|---|---|
+| Variables en `:root` | Colores del sitio en un solo lugar |
+| Flexbox en `body` | Mantiene el pie de página al final |
+| `object-fit` | Ajusta las imágenes a la tarjeta sin deformarlas |
+| `transition` y `transform` | Efecto al pasar el cursor sobre una obra |
+| `.tarjeta-obra`, `.boton-enviar`, `.boton-eliminar` | Diseño de las tarjetas y los botones |
+
+### JavaScript de la galería (`assets/js/galeria.js`)
+
+| Grupo | Funciones principales | Qué hacen |
+|---|---|---|
+| Detalle | `obtenerDatosObra`, `llenarModal`, `abrirModal` | Leen los datos de la tarjeta y los muestran en la ventana |
+| Teclado | `manejarTeclaObra`, `alCerrarseModal` | Abren con Enter o espacio y devuelven el foco al cerrar |
+| Eliminación | `confirmarEliminacion`, `eliminarTarjeta`, `mostrarMensajeSinObras` | Quitan una obra y avisan si no quedan |
+| Restauración | `restaurarObras`, `mostrarBotonRestaurar` | Devuelven las obras a su orden original |
+
+### JavaScript del formulario (`assets/js/contacto.js`)
+
+| Grupo | Funciones principales | Qué hacen |
+|---|---|---|
+| Validación | `obtenerErrorDeCampo`, `obtenerErrores`, `correoEsValido` | Revisan los campos y reúnen los errores |
+| Mensajes | `marcarCampo`, `actualizarCampoMarcado`, `mostrarErrores` | Muestran los errores y los quitan al corregir |
+| Tipo de solicitud | `determinarTipoSolicitud`, `mencionaCompra`, `mencionaVenta` | Proponen una opción según el mensaje |
+| Envío | `manejarEnvio`, `enviarFormulario` | Validan y abren la confirmación, sin incluir datos en la dirección |
+
+Sintaxis y técnicas utilizadas:
+
+- **Métodos de arreglos:** `map`, `filter` y `forEach`.
+- **Expresiones regulares:** comprueban el formato del correo y buscan palabras completas en el mensaje.
+- **`setTimeout` y `clearTimeout`:** programan el envío y lo cancelan si hay un nuevo intento.
+- **`textContent`:** muestra los mensajes como texto, no como código HTML.
+- **`replaceChildren`:** reemplaza de una vez todas las obras del catálogo.
 
 ## Pruebas
 
@@ -83,9 +153,10 @@ Las mejoras desde la versión 1.1 se desarrollaron con apoyo de IA:
 
 Las decisiones, la aprobación de cada cambio y las pruebas en el navegador antes de cada commit son mías.
 
-## Créditos de las imágenes
+## Créditos
 
-Todas provienen de Wikimedia Commons.
+- [Bootstrap](https://getbootstrap.com) y [Bootstrap Icons](https://icons.getbootstrap.com), con licencia MIT. El ícono del sitio usa el dibujo `palette-fill`, de Bootstrap Icons.
+- Las imágenes de las obras provienen de Wikimedia Commons:
 
 | Obra | Fuente | Licencia |
 |---|---|---|
