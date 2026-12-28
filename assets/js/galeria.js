@@ -8,6 +8,9 @@ const modalObra = new bootstrap.Modal(document.getElementById('modalObra'));
 // Guarda la imagen que abrió el modal para devolverle el foco al cerrarlo
 let imagenDeOrigen = null;
 
+// Conserva las obras y su orden original
+const columnasOriginales = Array.from(document.querySelectorAll('.seccion-obras .row > .col-12'));
+
 // Lee los datos de una tarjeta y los devuelve como objeto
 function obtenerDatosObra(tarjeta) {
     return {
@@ -150,7 +153,29 @@ function manejarClicEliminar(evento) {
     if (confirmarEliminacion(titulo)) {
         eliminarTarjeta(tarjeta);
         mostrarMensajeSinObras();
+        mostrarBotonRestaurar(true);
     }
+}
+
+// ===== Requisito 4: Restaurar obras =====
+
+// Muestra u oculta el botón para restaurar las obras
+function mostrarBotonRestaurar(visible) {
+    document.getElementById('btnRestaurarObras').hidden = !visible;
+}
+
+// Restaura las obras y su orden original
+function restaurarObras() {
+    const fila = document.querySelector('.seccion-obras .row');
+    fila.replaceChildren(...columnasOriginales);
+    mostrarBotonRestaurar(false);
+    fila.querySelector('.imagen-obra').focus();
+}
+
+// Asocia el evento del botón de restauración
+function inicializarRestauracion() {
+    const botonRestaurar = document.getElementById('btnRestaurarObras');
+    botonRestaurar.addEventListener('click', restaurarObras);
 }
 
 // Asocia el evento a todos los botones eliminar
@@ -164,3 +189,4 @@ function inicializarBotonesEliminar() {
 inicializarEventosObras();
 inicializarEventosCierre();
 inicializarBotonesEliminar();
+inicializarRestauracion();
