@@ -182,7 +182,7 @@ function mostrarExito() {
     limpiarMensaje();
     const contenedor = document.getElementById('mensajeValidacion');
     contenedor.className = 'mb-3 alert alert-success';
-    contenedor.textContent = 'Formulario validado correctamente. Enviando solicitud...';
+    contenedor.textContent = 'Formulario validado correctamente. Abriendo la confirmación...';
 }
 
 // Redirige a la página de recepción sin incluir los datos del formulario en la URL
