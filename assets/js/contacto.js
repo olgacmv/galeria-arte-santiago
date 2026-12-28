@@ -13,6 +13,11 @@ function campoTieneValor(campo) {
     return campo.value.trim() !== '';
 }
 
+// Devuelve los campos que tienen mensajes de error asociados
+function obtenerCampos() {
+    return Array.from(document.querySelectorAll('.formulario-contacto [data-error]'));
+}
+
 // Exige una parte local sin espacios ni @ y un dominio con al menos dos etiquetas separadas por puntos
 function correoEsValido(campo) {
     const valor = campo.value.trim();
@@ -24,34 +29,56 @@ function solicitudEsValida(campo) {
     return campo.value !== '';
 }
 
+// Devuelve el mensaje de error del campo o null si es válido
+function obtenerErrorDeCampo(campo) {
+    if (campo.id === 'nombre' && !campoTieneValor(campo)) {
+        return 'El nombre es obligatorio.';
+    }
+
+    if (campo.id === 'correo') {
+        if (!campoTieneValor(campo)) {
+            return 'El correo es obligatorio.';
+        }
+        if (!correoEsValido(campo)) {
+            return 'El correo no tiene un formato válido.';
+        }
+    }
+
+    if (campo.id === 'valores-select' && !solicitudEsValida(campo)) {
+        return 'Debes elegir un tipo de solicitud.';
+    }
+
+    if (campo.id === 'mensaje' && !campoTieneValor(campo)) {
+        return 'El mensaje es obligatorio.';
+    }
+
+    return null;
+}
+
 // Recorre los campos y devuelve la lista de errores encontrados
 function obtenerErrores() {
-    const errores = [];
+    return obtenerCampos()
+        .map(obtenerErrorDeCampo)
+        .filter(function (error) {
+            return error !== null;
+        });
+}
 
-    const nombre = document.getElementById('nombre');
-    const correo = document.getElementById('correo');
-    const solicitud = document.getElementById('valores-select');
-    const mensaje = document.getElementById('mensaje');
+// Actualiza el estado visual y el mensaje asociado del campo
+function marcarCampo(campo) {
+    const error = obtenerErrorDeCampo(campo);
+    const mensajeError = document.getElementById(campo.getAttribute('data-error'));
 
-    if (!campoTieneValor(nombre)) {
-        errores.push('El nombre es obligatorio.');
+    campo.classList.toggle('is-invalid', error !== null);
+    campo.setAttribute('aria-invalid', error !== null ? 'true' : 'false');
+    mensajeError.textContent = error || '';
+}
+
+// Revalida el campo solo si ya estaba marcado como inválido
+function actualizarCampoMarcado(campo) {
+    if (campo.classList.contains('is-invalid')) {
+        marcarCampo(campo);
     }
-
-    if (!campoTieneValor(correo)) {
-        errores.push('El correo es obligatorio.');
-    } else if (!correoEsValido(correo)) {
-        errores.push('El correo no tiene un formato válido.');
-    }
-
-    if (!solicitudEsValida(solicitud)) {
-        errores.push('Debes elegir un tipo de solicitud.');
-    }
-
-    if (!campoTieneValor(mensaje)) {
-        errores.push('El mensaje es obligatorio.');
-    }
-
-    return errores;
 }
 
 // Indica si el formulario está completo
@@ -96,6 +123,7 @@ function actualizarTipoSolicitud(tipo) {
     } else {
         document.getElementById('valores-select').value = tipo;
     }
+    actualizarCampoMarcado(document.getElementById('valores-select'));
 }
 
 // Maneja los cambios en el campo de mensaje
@@ -166,6 +194,7 @@ function enviarFormulario() {
 function manejarEnvio(evento) {
     evento.preventDefault();
     clearTimeout(temporizadorEnvio);
+    obtenerCampos().forEach(marcarCampo);
 
     if (formularioEsValido()) {
         mostrarExito();
@@ -179,6 +208,11 @@ function manejarEnvio(evento) {
 function inicializarValidacion() {
     const formulario = document.querySelector('.formulario-contacto');
     formulario.addEventListener('submit', manejarEnvio);
+    obtenerCampos().forEach(function (campo) {
+        campo.addEventListener('input', function () {
+            actualizarCampoMarcado(campo);
+        });
+    });
 }
 
 inicializarDeteccionTipo();

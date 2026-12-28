@@ -44,27 +44,31 @@
                     <legend><strong>Formulario de Contacto</strong></legend>
                     <div class="mb-3">
                         <label for="nombre" class="form-label">Tu Nombre:</label>
-                        <input type="text" id="nombre" name="nombre" class="form-control" placeholder="Escribe tu nombre aquí" required>
+                        <input type="text" id="nombre" name="nombre" class="form-control" placeholder="Escribe tu nombre aquí" data-error="errorNombre" aria-describedby="errorNombre" required>
+                        <div class="invalid-feedback" id="errorNombre"></div>
                     </div>
 
                     <div class="mb-3">
                         <label for="correo" class="form-label">Tu Correo:</label>
-                        <input type="email" id="correo" name="correo" class="form-control" placeholder="tucorreo@example.com" required>
+                        <input type="email" id="correo" name="correo" class="form-control" placeholder="tucorreo@example.com" data-error="errorCorreo" aria-describedby="errorCorreo" required>
+                        <div class="invalid-feedback" id="errorCorreo"></div>
                     </div>
 
                     <div class="mb-3">
                     <label for="valores-select" class="form-label">Elige el tipo de solicitud</label>                                
-                        <select id="valores-select" name="solicitud" class="form-select" required> 
+                        <select id="valores-select" name="solicitud" class="form-select" data-error="errorSolicitud" aria-describedby="errorSolicitud" required> 
                             <option value="" disabled selected>Selecciona una opción</option>
                             <option value="compra">Compra</option>
                             <option value="consulta">Consulta</option>
                             <option value="venta">Venta</option>
                         </select>
+                        <div class="invalid-feedback" id="errorSolicitud"></div>
                     </div>
                     
                     <div class="mb-3">
                         <label for="mensaje" class="form-label">Mensaje:</label>
-                        <textarea id="mensaje" name="mensaje" class="form-control" rows="5" required></textarea>
+                        <textarea id="mensaje" name="mensaje" class="form-control" rows="5" data-error="errorMensaje" aria-describedby="errorMensaje" required></textarea>
+                        <div class="invalid-feedback" id="errorMensaje"></div>
                     </div>
                     
                     <div class="mb-3">
