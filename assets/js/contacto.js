@@ -1,5 +1,8 @@
 /* jshint esversion: 6 */
 
+// Guarda el temporizador del envío pendiente para poder cancelarlo
+let temporizadorEnvio = null;
+
 // ===== Requisito 1: Validación de campos obligatorios =====
 
 // Verifica si un campo de texto tiene contenido
@@ -143,10 +146,11 @@ function enviarFormulario() {
 // Maneja el envío del formulario
 function manejarEnvio(evento) {
     evento.preventDefault();
+    clearTimeout(temporizadorEnvio);
 
     if (formularioEsValido()) {
         mostrarExito();
-        setTimeout(enviarFormulario, 3000);
+        temporizadorEnvio = setTimeout(enviarFormulario, 3000);
     } else {
         mostrarErrores(obtenerErrores());
     }
