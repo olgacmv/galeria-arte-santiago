@@ -4,6 +4,8 @@ Sitio web de una galería de arte, con catálogo de obras, detalle de cada una y
 
 > La galería es ficticia y fue creada para un trabajo académico. El formulario no envía ni guarda datos.
 
+**[Visitar el sitio](https://olgacmv.github.io/galeria-arte-santiago/)**
+
 ## Capturas
 
 **Catálogo de obras**
@@ -49,6 +51,8 @@ La versión 1.0 de este repositorio corresponde a la tercera evaluación. Para p
 - Bootstrap 5.3.8, cargado desde internet
 
 ## Cómo ejecutarlo
+
+La forma más simple es abrir el [sitio publicado](https://olgacmv.github.io/galeria-arte-santiago/). Para usarlo en tu computador:
 
 1. Descarga o clona este repositorio.
 2. Abre `index.html` en el navegador.
@@ -137,7 +141,7 @@ La versión 1.2 se probó manualmente con 21 casos, todos aprobados. El detalle 
 | v1.1 | README y corrección de seis errores | Lista |
 | v1.2 | Errores marcados en cada campo y restauración de obras eliminadas | Lista |
 | v1.3 | Casos de prueba documentados | Lista |
-| v2.0 | Publicación en línea con GitHub Pages | Planificada |
+| v2.0 | Aviso de demostración, ícono y publicación con GitHub Pages | Lista |
 
 ## Autoría
 
