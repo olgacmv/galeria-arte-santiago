@@ -3,6 +3,9 @@
 // Guarda el temporizador del envío pendiente para poder cancelarlo
 let temporizadorEnvio = null;
 
+// Indica si el tipo de solicitud fue elegido manualmente
+let tipoElegidoManualmente = false;
+
 // ===== Requisito 1: Validación de campos obligatorios =====
 
 // Verifica si un campo de texto tiene contenido
@@ -58,26 +61,29 @@ function formularioEsValido() {
 
 // ===== Requisito 2: Sincronizar el tipo de solicitud con el mensaje =====
 
-// Normaliza el texto para comparar sin importar mayúsculas
+// Normaliza el texto para comparar sin importar mayúsculas ni tildes
 function normalizarTexto(texto) {
-    return texto.toLowerCase();
+    return texto.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 }
 
 // Detecta si el texto menciona una compra
 function mencionaCompra(texto) {
-    return normalizarTexto(texto).includes('compra') || normalizarTexto(texto).includes('comprar');
+    return /\b(compra|compras|comprar|comprarla|comprarlo|compro)\b/.test(normalizarTexto(texto));
 }
 
 // Detecta si el texto menciona una venta
 function mencionaVenta(texto) {
-    return normalizarTexto(texto).includes('venta') || normalizarTexto(texto).includes('vender');
+    return /\b(venta|ventas|vender|venderla|venderlo|vendo)\b/.test(normalizarTexto(texto));
 }
 
 // Determina el tipo de solicitud según el contenido del mensaje
 function determinarTipoSolicitud(texto) {
-    if (mencionaCompra(texto)) {
+    const mencionaCompraEnTexto = mencionaCompra(texto);
+    const mencionaVentaEnTexto = mencionaVenta(texto);
+
+    if (mencionaCompraEnTexto && !mencionaVentaEnTexto) {
         return 'compra';
-    } else if (mencionaVenta(texto)) {
+    } else if (mencionaVentaEnTexto && !mencionaCompraEnTexto) {
         return 'venta';
     }
     return null;
@@ -85,21 +91,34 @@ function determinarTipoSolicitud(texto) {
 
 // Actualiza el select con el tipo detectado
 function actualizarTipoSolicitud(tipo) {
-    if (tipo !== null) {
+    if (tipo === null) {
+        document.getElementById('valores-select').value = '';
+    } else {
         document.getElementById('valores-select').value = tipo;
     }
 }
 
 // Maneja los cambios en el campo de mensaje
 function manejarEscrituraMensaje(evento) {
+    if (tipoElegidoManualmente) {
+        return;
+    }
+
     const tipo = determinarTipoSolicitud(evento.target.value);
     actualizarTipoSolicitud(tipo);
+}
+
+// Registra que el tipo de solicitud fue elegido manualmente
+function manejarEleccionManual() {
+    tipoElegidoManualmente = true;
 }
 
 // Asocia el evento al campo de mensaje
 function inicializarDeteccionTipo() {
     const mensaje = document.getElementById('mensaje');
+    const solicitud = document.getElementById('valores-select');
     mensaje.addEventListener('input', manejarEscrituraMensaje);
+    solicitud.addEventListener('change', manejarEleccionManual);
 }
 
 // ===== Requisito 3: Mensajes de éxito o error =====
