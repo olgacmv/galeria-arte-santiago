@@ -1,0 +1,209 @@
+:root{
+    --color-banner:#2c3e50;
+    --color-banner-degradado:#34495e;
+    --color-enlace-activo:#d4af37;
+    --color-enlace-hover:#ffd700;
+    --color-fondo-sitio:#f4f4f4;
+    --color-fondo-tarjeta:#ffffff;
+    --color-texto-titulos:#2c3e50;
+}
+
+.encabezado-fijo{
+    z-index:1030;
+}
+
+h1{
+    font-size:2.5rem;
+}
+
+h2{
+    font-size:1.75rem;
+}
+
+h3{
+    font-size:1.25rem;
+}
+
+p{
+    font-size:1rem;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+header{
+    background:linear-gradient(135deg, var(--color-banner), var(--color-banner-degradado));
+}
+
+body{
+    background-color:var(--color-fondo-sitio);
+    font-family:Georgia, 'Times New Roman', serif;
+    line-height:1.6;
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+}
+
+main{
+    flex:1;
+    padding-top:180px;
+}
+
+.titulo-galeria{
+    color:var(--color-fondo-tarjeta);
+    font-weight:bold;
+    letter-spacing:2px;
+}
+
+.menu{
+    list-style:none;
+    gap:30px;
+    padding:0;
+    margin:0;
+}
+
+.menu a{
+    text-decoration:none;
+    color:var(--color-fondo-tarjeta);
+    font-weight:bold;
+    transition:color 0.3s;
+}
+
+.menu a.active{
+    color:var(--color-enlace-activo);
+    border-bottom:3px solid var(--color-enlace-activo);
+}
+
+.menu a:hover{
+    color:var(--color-enlace-hover);
+}
+
+.quienes-somos{
+    background-color:var(--color-fondo-tarjeta);
+    padding:20px;
+    border-radius:10px;    
+    box-shadow:0 2px 8px rgba(0,0,0,0.1);
+}
+
+.quienes-somos p{
+    text-align:justify;
+}
+
+.seccion-obras{
+    padding-bottom:30px;
+}
+
+.seccion-obras h2{
+    color:var(--color-texto-titulos);
+    letter-spacing:1px;
+    margin-bottom:30px;
+}
+
+.titulo-obra{
+    margin-top:10px;
+    color:var(--color-texto-titulos);
+    min-height:2.4em;
+}
+
+.autor-obra{
+    color:var(--color-texto-titulos);
+    font-style:italic;
+}
+
+.imagen-obra{
+    width:100%;
+    height:250px;
+    object-fit:cover;
+    border-radius:10px;
+    box-shadow:0 2px 8px rgba(0,0,0,0.2);
+    cursor:pointer;
+    transition:transform 0.3s, box-shadow 0.3s;
+}
+
+.imagen-obra:hover{
+    transform:scale(1.03);
+    box-shadow:0 4px 16px rgba(0,0,0,0.3);
+}
+
+.tarjeta-obra{
+    background-color:var(--color-fondo-tarjeta);
+    padding:15px;
+    border-radius:10px;
+    box-shadow:0 2px 8px rgba(0,0,0,0.1);
+    height:100%;
+    text-align:center;
+}
+
+.boton-eliminar{
+    margin-top:15px;
+    background-color:var(--color-banner);
+    color:var(--color-fondo-tarjeta);
+    font-weight:bold;
+    border:none;
+    transition:background-color 0.3s;
+}
+
+.boton-eliminar:hover{
+    background-color:var(--color-enlace-activo);
+    color:var(--color-texto-titulos);
+}
+
+#modalTitulo{
+    color:var(--color-texto-titulos);
+    letter-spacing:1px;
+}
+
+#modalAutor{
+    color:var(--color-texto-titulos);
+    font-style:italic;
+    font-weight:bold;
+}
+
+#modalDetalle{
+    color:var(--color-banner-degradado);
+    font-size:0.95rem;
+}
+
+#contenedorImagen img{
+    max-height:300px;
+    width:auto;
+    margin:0 auto;
+    display:block;
+}
+
+.solicitud-contacto{
+    margin-bottom:40px;
+}
+
+.formulario-contacto{
+    background-color:var(--color-fondo-tarjeta);
+    padding:25px;
+    border-radius:10px;
+    box-shadow:0 2px 8px rgba(0,0,0,0.1);
+}
+
+.boton-enviar{
+    background-color:var(--color-enlace-activo);
+    color:var(--color-texto-titulos);
+    font-weight:bold;
+    border:none;
+    transition:background-color 0.3s;
+}
+
+.boton-enviar:hover{
+    background-color:var(--color-enlace-hover);
+}
+
+.datos-galeria{
+    background-color:var(--color-fondo-tarjeta);
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 2px 8px rgba(0,0,0,0.1);
+    margin-top:30px;
+}
+
+.mensaje-confirmacion{
+    background-color:var(--color-fondo-tarjeta);
+    padding:40px;
+    border-radius:10px;
+    box-shadow:0 2px 8px rgba(0,0,0,0.1);
+    text-align:center;
+}

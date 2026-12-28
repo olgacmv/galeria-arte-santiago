@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="./css/styles.css">
+    <title>Contacto</title>
+</head>
+
+<body>
+    <div class="encabezado-fijo fixed-top">
+        <header class="bg-dark text-center py-4">
+            <h1 class="titulo-galeria">Galería de Arte Online Santiago</h1>
+        </header>
+
+        <nav class="navbar navbar-expand-lg bg-dark" data-bs-theme="dark">
+            <div class="container">
+                <button class="navbar-toggler ms-auto" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#menuPrincipal" aria-controls="menuPrincipal" aria-expanded="false"
+                    aria-label="Abrir menú de navegación">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="menuPrincipal">
+                    <ul class="navbar-nav mx-auto menu">
+                        <li class="nav-item"><a href="./index.html">Inicio</a></li>
+                        <li class="nav-item"><a href="./galeria.html">Galería</a></li>
+                        <li class="nav-item"><a href="./contacto.html" class="active" aria-current="page">Contacto</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </div>
+    
+    <main class="container mt-5">
+        <h2>Solicitud de Contacto</h2>
+        <p>Si deseas contactarnos, por favor completa el siguiente formulario y nos pondremos en contacto contigo lo antes posible.</p>
+  
+        <section class="solicitud-contacto">
+            <form class="formulario-contacto" name="formulario" method="get" action="recibir.html" novalidate>
+                <fieldset>
+                    <legend><strong>Formulario de Contacto</strong></legend>
+                    <div class="mb-3">
+                        <label for="nombre" class="form-label">Tu Nombre:</label>
+                        <input type="text" id="nombre" name="nombre" class="form-control" placeholder="Escribe tu nombre aqui" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="correo" class="form-label">Tu Correo:</label>
+                        <input type="email" id="correo" name="correo" class="form-control" placeholder="tucorreo@gmail.com" required>
+                    </div>
+
+                    <div class="mb-3">
+                    <label for="valores-select" class="form-label">Elige el tipo de solicitud</label>                                
+                        <select id="valores-select" name="solicitud" class="form-select" required> 
+                            <option value="" disabled selected>Seleccione una Opción</option>
+                            <option value="compra">Compra</option>
+                            <option value="consulta">Consulta</option>
+                            <option value="venta">Venta</option>
+                        </select>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="mensaje" class="form-label">Mensaje:</label>
+                        <textarea id="mensaje" name="mensaje" class="form-control" rows="5" required></textarea>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <button type="submit" class="btn boton-enviar">Enviar</button>
+                    </div>
+
+                    <div id="mensajeValidacion" class="mb-3" role="status" aria-live="polite"></div>
+
+                </fieldset>
+            </form>
+
+            <div class="datos-galeria">
+                <h3>Nuestros Contactos</h3>
+                <p>Dirección ficticia, Santiago de Chile</p>
+                <p>Teléfono: +56 9 0000 0000</p>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-dark text-white text-center py-3 mt-5">
+        <p class="mb-0">Galería de Arte Online Santiago &copy; 2026</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous">
+    </script>
+
+    <script src="./assets/js/contacto.js"></script>
+
+</body>
+
+</html>

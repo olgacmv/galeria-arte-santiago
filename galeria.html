@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="./css/styles.css">
+    <title>Galería</title>
+</head>
+
+<body>
+    <div class="encabezado-fijo fixed-top">
+        <header class="bg-dark text-center py-4">
+            <h1 class="titulo-galeria">Galería de Arte Online Santiago</h1>
+        </header>
+
+        <nav class="navbar navbar-expand-lg bg-dark" data-bs-theme="dark">
+            <div class="container">
+                <button class="navbar-toggler ms-auto" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#menuPrincipal" aria-controls="menuPrincipal" aria-expanded="false"
+                    aria-label="Abrir menú de navegación">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="menuPrincipal">
+                    <ul class="navbar-nav mx-auto menu">
+                        <li class="nav-item"><a href="./index.html">Inicio</a></li>
+                        <li class="nav-item"><a href="./galeria.html" class="active" aria-current="page">Galería</a>
+                        </li>
+                        <li class="nav-item"><a href="./contacto.html">Contacto</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </div>
+
+    <main class="seccion-obras container mt-5">
+        <h2 class="text-center mb-4">Obras de Arte</h2>
+        <div class="row g-4">
+            <div class="col-12 col-sm-6 col-lg-3">
+                <article class="tarjeta-obra" data-anio="1503" data-tecnica="Óleo sobre tabla de álamo"
+                    data-museo="Museo del Louvre, París">
+                    <h3 class="titulo-obra">La Gioconda</h3>
+                    <p class="autor-obra">Leonardo da Vinci</p>
+                    <img src="./assets/img/da_vinci.jpg" class="img-fluid imagen-obra"
+                        alt="La Gioconda, de Leonardo da Vinci">
+                    <button type="button" class="btn boton-eliminar" aria-label="Eliminar La Gioconda">Eliminar</button>
+                </article>
+            </div>
+
+            <div class="col-12 col-sm-6 col-lg-3">
+                <article class="tarjeta-obra" 
+                    data-anio="1872" 
+                    data-tecnica="Óleo sobre lienzo"
+                    data-museo="Musée Marmottan, Paris">
+                    <h3 class="titulo-obra">Impresión, Sol Naciente</h3>
+                    <p class="autor-obra">Claude Monet</p>
+                    <img src="./assets/img/monet.jpg" class="img-fluid imagen-obra" alt="Sol Naciente, de Monet">
+                    <button type="button" class="btn boton-eliminar"
+                        aria-label="Eliminar Impresión, Sol Naciente">Eliminar</button>
+                </article>
+            </div>
+
+            <div class="col-12 col-sm-6 col-lg-3">
+                <article class="tarjeta-obra" 
+                    data-anio="Decenas de miles de años" 
+                    data-tecnica="Pigmentos minerales sobre roca"
+                    data-museo="Cueva de Altamira, en Cantabria, España">
+                    <h3 class="titulo-obra">Bisontesde Altamira</h3>
+                    <p class="autor-obra">Autor Desconocido</p>
+                    <img src="./assets/img/altamira.jpg" class="img-fluid imagen-obra" alt="Cueva, de Altamira">
+                    <button type="button" class="btn boton-eliminar" aria-label="Eliminar Altamira">Eliminar</button>
+                </article>
+            </div>
+
+            <div class="col-12 col-sm-6 col-lg-3">
+                <article class="tarjeta-obra" 
+                    data-anio="1656" 
+                    data-tecnica="Óleo sobre lienzo"
+                    data-museo="Museo del Prado, Madrid">
+                    <h3 class="titulo-obra">Las Meninas</h3>
+                    <p class="autor-obra">Diego de Velázquez</p>
+                    <img src="./assets/img/diego.jpg" class="img-fluid imagen-obra" alt="Las Meninas, de Velázquez">
+                    <button type="button" class="btn boton-eliminar" aria-label="Eliminar Las Meninas">Eliminar</button>
+                </article>
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-dark text-white text-center py-3 mt-5">
+        <p class="mb-0">Galería de Arte Online Santiago &copy; 2026</p>
+    </footer>
+
+    <div class="modal fade" id="modalObra" tabindex="-1" role="dialog" aria-labelledby="modalTitulo" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3 class="modal-title" id="modalTitulo">Detalle de la obra</h3>
+                    <button type="button" class="btn-close" id="btnCerrarModal" aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body">
+                    <div id="contenedorImagen" class="mb-3"></div>
+                    <p id="modalAutor"></p>
+                    <p id="modalDetalle"></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+
+    <script src="./assets/js/galeria.js"></script>
+
+</body>
+
+</html>
