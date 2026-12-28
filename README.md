@@ -46,12 +46,18 @@ Se necesita conexión a internet para cargar Bootstrap.
 ├── recibir.html          Página de confirmación
 ├── css/
 │   └── styles.css        Estilos propios
+├── docs/
+│   └── casos-de-prueba.md  Casos de prueba y resultados
 └── assets/
     ├── img/              Imágenes de las obras
     └── js/
         ├── galeria.js    Detalle, eliminación y restauración de obras
         └── contacto.js   Validación del formulario
 ```
+
+## Pruebas
+
+La versión 1.2 se probó manualmente con 21 casos, todos aprobados. El detalle está en [docs/casos-de-prueba.md](docs/casos-de-prueba.md).
 
 ## Versiones
 
@@ -60,7 +66,7 @@ Se necesita conexión a internet para cargar Bootstrap.
 | v1.0 | Tercera evaluación del ramo | Lista |
 | v1.1 | README y corrección de seis errores | Lista |
 | v1.2 | Errores marcados en cada campo y restauración de obras eliminadas | Lista |
-| v1.3 | Casos de prueba documentados | Planificada |
+| v1.3 | Casos de prueba documentados | Lista |
 | v2.0 | Publicación en línea con GitHub Pages | Planificada |
 
 ## Autoría
