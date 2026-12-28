@@ -6,11 +6,11 @@ Sitio web de una galería de arte, con catálogo de obras, detalle de cada una y
 
 ## Funcionalidades
 
-- Catálogo de obras adaptable: cuatro por fila en computador y una en celular.
+- Catálogo de obras adaptable: cuatro por fila en computador, dos en tablet y una en celular.
 - Detalle de cada obra en una ventana modal, con autor, año, técnica y ubicación.
 - Apertura del detalle con el mouse o con el teclado.
-- Eliminación de obras del catálogo, con confirmación previa. Al recargar la página, vuelven a aparecer.
-- Formulario de contacto con validación de los campos y del formato del correo.
+- Eliminación de obras del catálogo, con confirmación previa, y botón para restaurarlas.
+- Formulario de contacto con validación: cada error se muestra junto a su campo y desaparece al corregirlo.
 - Propuesta del tipo de solicitud según el mensaje, sin cambiar lo que la persona eligió a mano.
 
 ## Cómo creció el proyecto
@@ -49,7 +49,7 @@ Se necesita conexión a internet para cargar Bootstrap.
 └── assets/
     ├── img/              Imágenes de las obras
     └── js/
-        ├── galeria.js    Detalle y eliminación de obras
+        ├── galeria.js    Detalle, eliminación y restauración de obras
         └── contacto.js   Validación del formulario
 ```
 
@@ -59,7 +59,7 @@ Se necesita conexión a internet para cargar Bootstrap.
 |---|---|---|
 | v1.0 | Tercera evaluación del ramo | Lista |
 | v1.1 | README y corrección de seis errores | Lista |
-| v1.2 | Errores marcados en cada campo y restauración de obras eliminadas | Planificada |
+| v1.2 | Errores marcados en cada campo y restauración de obras eliminadas | Lista |
 | v1.3 | Casos de prueba documentados | Planificada |
 | v2.0 | Publicación en línea con GitHub Pages | Planificada |
 
