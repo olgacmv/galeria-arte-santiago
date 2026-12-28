@@ -13,10 +13,10 @@ function campoTieneValor(campo) {
     return campo.value.trim() !== '';
 }
 
-// Verifica el formato básico del correo
+// Exige una parte local sin espacios ni @ y un dominio con al menos dos etiquetas separadas por puntos
 function correoEsValido(campo) {
     const valor = campo.value.trim();
-    return valor.includes('@') && valor.includes('.');
+    return /^[^\s@]+@[^\s@.]+(\.[^\s@.]+)+$/.test(valor);
 }
 
 // Verifica que se haya elegido una opción del select
