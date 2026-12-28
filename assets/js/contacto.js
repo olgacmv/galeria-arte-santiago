@@ -135,9 +135,9 @@ function mostrarExito() {
     contenedor.textContent = 'Formulario validado correctamente. Enviando solicitud...';
 }
 
-// Envía el formulario
+// Redirige a la página de recepción sin incluir los datos del formulario en la URL
 function enviarFormulario() {
-    document.querySelector('.formulario-contacto').submit();
+    window.location.href = './recibir.html';
 }
 
 // Maneja el envío del formulario
