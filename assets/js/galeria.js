@@ -5,6 +5,9 @@
 
 const modalObra = new bootstrap.Modal(document.getElementById('modalObra'));
 
+// Guarda la imagen que abrió el modal para devolverle el foco al cerrarlo
+let imagenDeOrigen = null;
+
 // Lee los datos de una tarjeta y los devuelve como objeto
 function obtenerDatosObra(tarjeta) {
     return {
@@ -47,15 +50,27 @@ function abrirModal() {
 function manejarClicObra(evento) {
     const tarjeta = evento.target.closest('.tarjeta-obra');
     const datos = obtenerDatosObra(tarjeta);
+    imagenDeOrigen = evento.target;
     llenarModal(datos);
     abrirModal();
+}
+
+// Abre el detalle de la obra al presionar Enter o espacio
+function manejarTeclaObra(evento) {
+    if (evento.key === 'Enter' || evento.key === ' ') {
+        evento.preventDefault();
+        manejarClicObra(evento);
+    }
 }
 
 // Asocia el evento de clic a todas las imágenes de obras
 function inicializarEventosObras() {
     const imagenes = document.querySelectorAll('.imagen-obra');
     imagenes.forEach(function(imagen) {
+        imagen.tabIndex = 0;
+        imagen.setAttribute('role', 'button');
         imagen.addEventListener('click', manejarClicObra);
+        imagen.addEventListener('keydown', manejarTeclaObra);
     });
 }
 
@@ -83,6 +98,10 @@ function manejarClicCerrar() {
 // Se ejecuta cuando el modal termina de ocultarse
 function alCerrarseModal() {
     limpiarModal();
+    if (imagenDeOrigen !== null) {
+        imagenDeOrigen.focus();
+        imagenDeOrigen = null;
+    }
 }
 
 // Asocia los eventos relacionados con el cierre
